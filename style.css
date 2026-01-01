@@ -1,0 +1,441 @@
+/* --- GENEL AYARLAR --- */
+:root {
+    --s-blue: #034ea2;
+    --s-accent: #2e67dd;
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --radius-lg: 32px;
+    --radius-md: 20px;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --bg: #020617;
+    --text: #f1f5f9;
+    --card-bg: #1e293b;
+    --border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    padding-top: 80px;
+}
+
+/* --- SAYFA GEÇİŞLERİ --- */
+.page {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.page.hidden {
+    display: none !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+}
+
+.fade-in-active {
+    animation: smoothFade .5s forwards;
+}
+
+@keyframes smoothFade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- BUTONLAR --- */
+.btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: .95rem;
+}
+
+.btn-s {
+    background: var(--s-blue);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(3, 78, 162, .3);
+}
+
+.btn-s:hover {
+    background: var(--s-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(3, 78, 162, .4);
+}
+
+.btn-outline {
+    background: 0 0;
+    border: 2px solid var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--s-blue);
+    color: var(--s-blue);
+}
+
+/* --- INPUTLAR --- */
+.s-input {
+    width: 100%;
+    padding: 14px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    outline: 0;
+    font-size: .95rem;
+}
+
+.s-input:focus {
+    border-color: var(--s-blue);
+    box-shadow: 0 0 0 4px rgba(3, 78, 162, .1);
+}
+
+/* --- HEADER & NAV --- */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(var(--bg), .85);
+    backdrop-filter: blur(12px);
+    z-index: 2000;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.8rem;
+    cursor: pointer;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--s-blue);
+}
+
+/* --- SLIDER --- */
+.slider-container {
+    width: 100%;
+    height: 550px;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide-content {
+    max-width: 600px;
+    transform: translateY(30px);
+    opacity: 0;
+}
+
+.active .slide-content {
+    transform: translateY(0);
+    opacity: 1;
+    transition-delay: .3s;
+}
+
+.slide-content h1 {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: .95;
+    margin: 20px 0;
+}
+
+.slide-img {
+    position: absolute;
+    right: 8%;
+    height: 85%;
+    object-fit: contain;
+    transform: translateX(50px);
+    opacity: 0;
+}
+
+.active .slide-img {
+    transform: translateX(0);
+    opacity: 1;
+    transition-delay: .5s;
+}
+
+.slider-nav {
+    position: absolute;
+    bottom: 40px;
+    left: 10%;
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.dot {
+    width: 40px;
+    height: 6px;
+    background: rgba(0, 0, 0, .1);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--s-blue);
+}
+
+/* --- GÜVEN BARI --- */
+.trust-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1440px;
+    margin: -50px auto 60px;
+    padding: 0 50px;
+    position: relative;
+    z-index: 100;
+}
+
+.trust-item {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.trust-item i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.trust-item h4 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.trust-item p {
+    font-size: .85rem;
+    opacity: .6;
+    line-height: 1.5;
+}
+
+/* --- MAĞAZA DÜZENİ --- */
+.shop-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 50px;
+    max-width: 1440px;
+    margin: 0 auto 80px;
+    padding: 0 50px;
+}
+
+.filters-sidebar {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    border: 1px solid var(--border);
+    height: fit-content;
+    position: sticky;
+    top: 110px;
+}
+
+.filter-section {
+    margin-bottom: 35px;
+}
+
+.filter-section h4 {
+    font-weight: 800;
+    margin-bottom: 20px;
+    font-size: .9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--s-blue);
+}
+
+/* Sidebar Scroll */
+#categorySidebar, #brandSidebar {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+#categorySidebar::-webkit-scrollbar, #brandSidebar::-webkit-scrollbar { width: 5px; }
+#categorySidebar::-webkit-scrollbar-thumb, #brandSidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+#categorySidebar::-webkit-scrollbar-thumb:hover, #brandSidebar::-webkit-scrollbar-thumb:hover { background: var(--s-blue); }
+
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--s-blue);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.card .price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--s-blue);
+}
+
+/* --- TOAST MESAJI --- */
+#toast-container {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+}
+
+.toast {
+    background: var(--text);
+    color: var(--bg);
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-weight: 600;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .2);
+    margin-top: 10px;
+    animation: slideUp .4s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- DETAY & SEPET & PROFİL --- */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1440px;
+    margin: 40px auto;
+    padding: 0 50px;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.review-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    gap: 40px;
+    max-width: 1440px;
+    margin: 40px auto;
+    padding: 0 50px;
+}
+
+.summary-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 110px;
+}
+
+.ins-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.ins-row.active {
+    border-color: var(--s-blue);
+    background: rgba(3, 78, 162, 0.05);
+}
+
+@media print {
+    .no-print { display: none !important; }
+    .summary-card { border: none !important; box-shadow: none !important; }
+}
